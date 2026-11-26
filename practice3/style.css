@@ -239,9 +239,16 @@ main .top-card img {
   border-radius: 40px;
 }
 
+main .top-info-section > :last-child {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
 main .additional-card {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
 }
 
 main .additional-card > :nth-child(2) {
@@ -249,8 +256,11 @@ main .additional-card > :nth-child(2) {
 }
 
 @media (width <= 700px) {
-  main .additional-card {
+  main .top-info-section > :last-child {
     grid-template-columns: 1fr;
+  }
+
+  main .additional-card {
     grid-template-rows: repeat(2, 1fr);
   }
 }
