@@ -1,9 +1,11 @@
 {
     "[html]": {
         "editor.defaultFormatter": "vscode.html-language-features",
+        "files.insertFinalNewline": true,
     },
     "[css]": {
         "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "files.insertFinalNewline": true,
     },
     "editor.tabSize": 2,
 }
