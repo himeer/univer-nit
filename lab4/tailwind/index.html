@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторная работа на Tailwind CSS</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+  <header>
+    <nav class="flex flex-wrap items-center justify-between bg-gray-100 border-b border-gray-200 px-4 py-3 ">
+      <!-- Логотип -->
+      <a class="text-xl font-semibold text-gray-800 hover:text-gray-600" href="#">Топ высотных зданий</a>
+
+      <!-- Для мобильного меню без JS (чекбокс + скрытая кнопка) -->
+      <input type="checkbox" id="menu-toggle" class="hidden peer">
+      <!-- Кнопка гамбургера -->
+      <label for="menu-toggle"
+        class="md:hidden block cursor-pointer p-2 text-gray-600 hover:text-gray-900 border border-gray-300 rounded">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </label>
+
+      <!-- Меню -->
+      <div
+        class="hidden max-md:peer-checked:block md:flex md:items-center md:justify-between w-full md:w-auto flex-grow">
+        <!-- Список ссылок -->
+        <ul class="flex md:flex-row md:space-x-6 md:space-y-0 md:ml-6 md:mb-0 mr-auto flex-col mb-2">
+          <li>
+            <a class="text-gray-700 hover:text-blue-600" href="#">Главная</a>
+          </li>
+          <li>
+            <a class="text-gray-700 hover:text-blue-600" href="#">Список зданий</a>
+          </li>
+          <li>
+            <!-- Disabled ссылка -->
+            <a class="text-gray-400 pointer-events-none" href="#">Контакты</a>
+          </li>
+        </ul>
+        <!-- Форма поиска -->
+        <form class="flex space-x-2">
+          <!-- поле ввода -->
+          <input
+            class="md:w-48 px-3 py-1.5 border border-gray-300 rounded focus:outline-none focus:border-blue-500 text-sm w-full"
+            type="text" placeholder="Найти">
+          <!-- кнопка -->
+          <button
+            class="px-4 py-1.5 border border-green-600 text-green-600 rounded hover:bg-green-600 hover:text-white transition-colors text-sm">
+            Найти
+          </button>
+        </form>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Галерея -->
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 px-4">
+    <div>
+      <img class="w-full h-auto p-1 bg-white border border-gray-200 rounded" src="images/image1.jpg" alt="">
+    </div>
+    <div>
+      <img class="w-full h-auto p-1 bg-white border border-gray-200 rounded" src="images/image2.jpg" alt="">
+    </div>
+    <div>
+      <img class="w-full h-auto p-1 bg-white border border-gray-200 rounded" src="images/image3.jpg" alt="">
+    </div>
+    <div>
+      <img class="w-full h-auto p-1 bg-white border border-gray-200 rounded" src="images/image4.jpg" alt="">
+    </div>
+    <div>
+      <img class="w-full h-auto p-1 bg-white border border-gray-200 rounded" src="images/image5.jpg" alt="">
+    </div>
+    <div>
+      <img class="w-full h-auto p-1 bg-white border border-gray-200 rounded" src="images/image6.jpg" alt="">
+    </div>
+  </div>
+
+  <main class="max-w-7xl mx-auto flex flex-col gap-4">
+    <div class="mx-4 mt-3 flex flex-col md:flex-row text-gray-600 gap-4">
+      <div class="flex-3">
+        <h2 class="text-3xl text-gray-900">
+          CN Tower, <span class="text-gray-500">Торонто, Канада</span>
+        </h2>
+        <p class="text-base md:text-lg leading-relaxed py-1 text-justify">
+          553,3-метровая телевизионная башня. Была самым высоким свободно стоящим сооружением в мире с 1976 по 2007 год,
+          а также до сих пор остаётся таковым в Западном полушарии. Является символом Торонто.
+        </p>
+        <p class="text-base md:text-lg leading-relaxed py-1 text-justify">
+          Земляные работы для сооружения железобетонной конструкции с последующим
+          натяжением арматуры весом 130 000 т начались 12 февраля 1973 г., а уже 2 апреля 1975 г. возведение башни было
+          завершено.
+        </p>
+        <p class="text-base md:text-lg leading-relaxed py-1 text-justify">
+          Башня используется для телекоммуникационных нужд. Кроме того, башня используется как обзорная площадка.
+          Также на башне имеется вращающийся ресторан.
+        </p>
+        <p class="text-base md:text-lg leading-relaxed py-1 text-justify">
+          На высоте 447 м находится астрономическая обсерватория.
+        </p>
+      </div>
+      <div class="flex-1">
+        <img class="block mx-auto max-w-full object-cover" src="images/image9.jpg">
+      </div>
+    </div>
+
+    <div class="mx-4 mt-3 flex flex-col md:flex-row text-gray-600 gap-4">
+      <div class="flex-3">
+        <h2 class="text-3xl text-gray-900">
+          Бурдж-Халифа, <span class="text-gray-500">Дубай, ОАЭ</span>
+        </h2>
+        <p class="text-base md:text-lg leading-relaxed py-1 text-justify">
+          Небоскрёб высотой 828 метров, самое высокое сооружение в мире. Форма здания напоминает сталагмит.
+        </p>
+        <p class="text-base md:text-lg leading-relaxed py-1 text-justify">
+          Строительство небоскрёба началось в 2004 году и шло со скоростью 1—2 этажа в неделю. Ежедневно на
+          строительстве работало до 12 000 рабочих. На его создание ушло около 320 тыс. м³ бетона и более 60 тыс. тонн
+          стальной арматуры. Бетонные работы были завершены после возведения 160 этажа, далее шла сборка 180-метрового
+          шпиля из металлических конструкций.
+        </p>
+        <p class="text-base md:text-lg leading-relaxed py-1 text-justify">
+          Специально для «Бурдж-Халифа» была разработана особая марка бетона, который выдерживает температуру до +50 °C.
+          Бетонную смесь укладывали только ночью, а в раствор добавляли лёд.
+        </p>
+      </div>
+      <div class="flex-1 md:order-first">
+        <img class="block mx-auto max-w-full object-cover" src="images/image10.jpg">
+      </div>
+    </div>
+
+    <div class="mx-4 mt-3 flex flex-col md:flex-row text-gray-600 gap-4">
+      <div class="flex-3">
+        <h2 class="text-3xl text-gray-900">
+          Небесное дерево, <span class="text-gray-500">Токио, Япония</span>
+        </h2>
+        <p class="text-base md:text-lg leading-relaxed py-1 text-justify">
+          Телевизионная башня в районе Сумида самая высокая среди телебашен мира. Высота телебашни вместе с антенной
+          составляет 634 метра.
+          Высота башни была выбрана так, чтобы цифры: 6 (на старом японском «му»), 3 («са»), 4 («си») были созвучны
+          «Мусаси» —
+          названию исторической области, где находится современный Токио.
+        </p>
+        <p class="text-base md:text-lg leading-relaxed py-1 text-justify">
+          Здание напоминает пятиярусную пагоду, что хорошо сочетается с историческим районом Асакуса на другом берегу
+          реки.
+          Основание башни напоминает штатив; с высоты примерно 350 м она имеет цилиндрическую форму, позволяющую
+          наслаждаться
+          панорамными видами реки и города.
+        </p>
+        <p class="text-base md:text-lg leading-relaxed py-1 text-justify">
+          Имеются две наблюдательные площадки: одна на высоте 350 м (вместимостью 2000 человек), другая на высоте 450 м
+          (вместимостью 900 человек).
+        </p>
+      </div>
+      <div class="flex-1">
+        <img class="block mx-auto max-w-full object-cover" src="images/image11.jpg">
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-5 border-t-2 border-gray-200">
+    <div class="flex justify-between px-4 py-1 text-gray-600">
+      <div>Copyright &copy; 2026</div>
+      <div>by Ткачук В.Е. (Б9124-09.03.04)</div>
+    </div>
+  </footer>
+</body>
