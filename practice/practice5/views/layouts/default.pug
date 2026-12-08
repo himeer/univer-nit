@@ -1,0 +1,20 @@
+include /widgets/navbar.pug
+
+doctype html
+html(lang="en")
+  head
+    meta(charset="utf-8")
+    meta(content="width=device-width, initial-scale=1.0" name="viewport")
+    title: block title
+    link(href="/css/style.css" type="text/css" rel="stylesheet")
+  body.body
+    header.header
+      +navbar-widget: block navbar-extra
+      .header__title-section
+        h1.header__title The Best Games of All Time
+
+    block body-main
+
+    footer.footer
+      div Copyright © #{new Date().getFullYear()}
+      div by Ткачук В.Е. (Б9124-09.03.04)

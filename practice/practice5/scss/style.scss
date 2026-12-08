@@ -1,0 +1,291 @@
+@use "sass:map";
+
+/* Globals */
+$breakpoints: (
+  sm: 640px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+);
+
+$spaces: ();
+@for $i from 0 through 5 {
+  $spaces: map.set($spaces, $i, $i * 4px);
+}
+
+$radiuses: ();
+@for $i from 0 through 5 {
+  $radiuses: map.set($radiuses, $i, $i * 4px);
+}
+
+$primary-color: #ecb863;
+$primary-color-hover: #edc990;
+$primary-color-light: #f0dbb9;
+$border-color: $primary-color;
+$link-color: #a17729;
+
+/* Body */
+.body {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  margin-top: map.get($spaces, 1);
+
+  &__title-section {
+    background-color: $primary-color;
+    padding: map.get($spaces, 2);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+}
+
+.navbar {
+  display: grid;
+  grid-auto-flow: row;
+  grid-template-columns: repeat(2, max-content);
+  justify-content: center;
+  padding: 0 map.get($spaces, 3);
+
+  &__link {
+    display: block;
+    border-radius: map.get($radiuses, 2) map.get($radiuses, 2) 0 0;
+    padding: map.get($spaces, 2) map.get($spaces, 3);
+    text-decoration: none;
+    color: black;
+
+    &--hover:hover {
+      background-color: $primary-color-hover;
+    }
+
+    &--active {
+      background-color: $primary-color;
+      font-weight: bold;
+    }
+  }
+
+  @media (width >= map.get($breakpoints, md)) {
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+    gap: map.get($spaces, 2);
+  }
+}
+
+/* Main */
+.main {
+  width: 90%;
+  margin: auto;
+  flex: 1;
+
+  &__top-gallery {
+    margin-top: map.get($spaces, 2);
+  }
+
+  &__info-section {
+    margin-top: map.get($spaces, 3);
+  }
+}
+
+/* Top galery */
+.top-gallery-widget {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+
+  &__link {
+    display: block;
+    overflow: hidden;
+    height: 180px;
+  }
+
+  &__img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__spanned-img {
+    grid-area: span 2 / span 2;
+  }
+
+  @media (width >= map.get($breakpoints, md)) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: 40vh;
+
+    &__link {
+      height: auto;
+    }
+  }
+}
+
+/* Info section */
+.info-section {
+  $section-split-border: 2px solid $border-color;
+
+  display: flex;
+  flex-direction: column;
+
+  &__top-wrapper {
+    flex: 1;
+    border-bottom: $section-split-border;
+    padding-bottom: map.get($spaces, 4);
+  }
+
+  &__additional {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: map.get($spaces, 4);
+  }
+
+  @media (width >= map.get($breakpoints, md)) {
+    flex-direction: row;
+
+    &__top-wrapper {
+      flex: 1;
+      border-bottom: none;
+      border-right: $section-split-border;
+      padding-bottom: 0;
+      padding-right: map.get($spaces, 4);
+    }
+
+    &__additional-wrapper {
+      flex: 1;
+      padding-left: map.get($spaces, 4);
+    }
+
+    &__additional {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (width >= map.get($breakpoints, xl)) {
+    &__top-wrapper {
+      flex: 3;
+    }
+
+    &__top {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+  }
+}
+
+/* Top card */
+.top-card-widget {
+  border: 1px solid $border-color;
+  border-radius: 40px;
+  padding: map.get($spaces, 4);
+
+  &__main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__img {
+    width: 100%;
+    height: 20vh;
+    object-fit: cover;
+    border-radius: 40px;
+  }
+
+  &__text {
+    flex: 1;
+  }
+
+  &__header {
+    font-size: 1.2rem;
+    text-align: center;
+    margin: map.get($spaces, 2) 0 map.get($spaces, 4);
+  }
+
+  &__link-wrapper {
+    margin: map.get($spaces, 2);
+  }
+
+  &__link {
+    color: $link-color;
+  }
+
+  @media (width >= map.get($breakpoints, xl)) {
+    &--reversed &__main {
+      flex-direction: column-reverse;
+    }
+
+    &--reversed &__link-wrapper {
+      text-align: right;
+    }
+  }
+}
+
+/* Additional card */
+.additional-card-widget {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  grid-template-rows: repeat(2, 1fr);
+  gap: map.get($spaces, 3);
+
+  &__header {
+    font-size: 1.2rem;
+    text-align: center;
+    margin: map.get($spaces, 2) 0 map.get($spaces, 4);
+  }
+
+  &__link-wrapper {
+    display: flex;
+    justify-content: end;
+    margin-top: map.get($spaces, 2);
+    margin-right: map.get($spaces, 2);
+  }
+
+  &__img-wrapper {
+    contain: size;
+    height: 100%;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (width >= map.get($breakpoints, md)) {
+    grid-template-rows: 1fr;
+  }
+}
+
+/* Primary button */
+.primary-button {
+  max-width: max-content;
+  display: block;
+  text-decoration: none;
+  color: black;
+  background: $primary-color-light;
+  border: 2px solid $border-color;
+  border-radius: map.get($spaces, 2);
+  padding: 2px map.get($spaces, 1);
+
+  &--hover:hover {
+    background-color: $primary-color;
+  }
+}
+
+/* Footer */
+footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: map.get($spaces, 5);
+  padding: map.get($spaces, 3);
+  border-top: 2px solid #d1d1d1;
+}

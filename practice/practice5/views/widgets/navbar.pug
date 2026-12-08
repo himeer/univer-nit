@@ -1,0 +1,15 @@
+mixin navbar__link(href)
+  a.navbar__link.navbar__link--hover(
+    class={ "navbar__link--active": href === currentPath },
+    href=href
+  )
+    block
+
+
+mixin navbar-widget
+  nav.navbar
+    +navbar__link("/") The best games of all time
+    +navbar__link("/list") List of the best games
+    block
+    +navbar__link("/random") Random
+    +navbar__link("/about") About

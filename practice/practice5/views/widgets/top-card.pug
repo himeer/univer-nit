@@ -1,0 +1,9 @@
+mixin top-card-widget(header, href, imgSrc)
+  .top-card-widget(class!=attributes.class)
+    .top-card-widget__main
+      img.top-card-widget__img(alt=header src=imgSrc)
+      .top-card-widget__text
+        h2.top-card-widget__header= header
+        p: block
+    .top-card-widget__link-wrapper
+      a.top-card-widget__link(href=href) Read more »

@@ -1,0 +1,12 @@
+mixin top-gallery-widget__item(href, alt, src)
+  a.top-gallery-widget__link(class!=attributes.class href=href)
+    img.top-gallery-widget__img(alt=alt src=src)
+
+mixin top-gallery-widget
+  .top-gallery-widget(class!=attributes.class)
+    +top-gallery-widget__item("/bioshock", "Bioshock", "/images/bioshock-wide.jpg").top-gallery-widget__spanned-img
+    +top-gallery-widget__item("/rdr2", "Red Dead Redemption 2", "/images/rdr2-wide.jpg")
+    +top-gallery-widget__item("/halflife2", "Half-Life 2", "/images/hl2-wide.jpg")
+    +top-gallery-widget__item("/zelda", "The Legend of Zelda: Ocarina of Time", "/images/zelda-wide.jpg")
+    +top-gallery-widget__item("/minecraft", "Minecraft", "/images/minecraft-wide.jpg")
+    +top-gallery-widget__item("/hades", "Hades", "/images/hades-wide.jpg")

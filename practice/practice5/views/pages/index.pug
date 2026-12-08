@@ -1,0 +1,57 @@
+extends /layouts/default.pug
+
+include /widgets/top-gallery.pug
+include /widgets/top-card.pug
+include /widgets/additional-card.pug
+
+block title
+  | The best games of all time
+
+block body-main
+  main.main
+    +top-gallery-widget.main__top-gallery
+
+    .main__info-section.info-section
+      .info-section__top-wrapper
+        .info-section__top
+          +top-card-widget("The Witcher 3: Wild Hunt", "/games/witcher3", "/images/witcher3-wide.png").info-section__top-card
+            | The Witcher 3: Wild Hunt follows the white-haired monster hunter Geralt of Rivia as he searches for
+            | the girl Ciri across a war-torn continent. CD Projekt Red's vast open world, gripping main story, and
+            | rich side quests make it one of the finest role-playing games ever made.
+
+          +top-card-widget("Half-Life 2", "/games/halflife2", "/images/hl2-wide.jpg").info-section__top-card.top-card-widget--reversed
+            | Half-Life 2 drops players into the occupied city of City 17 and introduces the physicist Gordon
+            | Freeman to a world crushed under the boot of the Combine. Its Source engine brought physics-based
+            | gameplay, the iconic Gravity Gun, and a seamless narrative that defined a generation of first-person
+            | shooters.
+
+          +top-card-widget("The Legend of Zelda: Ocarina of Time (1998)", "/games/zelda", "/images/zelda-wide.jpg").info-section__top-card
+            | The Legend of Zelda: Ocarina of Time (1998) revolutionized the action-adventure genre by successfully
+            | translating a beloved 2D franchise into a fully realized 3D world. Players control Link as he travels
+            | through the vibrant land of Hyrule, solving intricate puzzles, exploring vast dungeons, and battling
+            | iconic monsters.
+
+          +top-card-widget("Hades", "/games/hades", "/images/hades-wide.jpg").info-section__top-card.top-card-widget--reversed
+            | Hades is a roguelike action game set in the Greek underworld, where Zagreus, the son of Hades,
+            | attempts to escape Mount Olympus and reunite with his father. Each death makes players stronger,
+            | forging bonds withthe Olympian gods and uncovering the dark truths hidden beneath the surface.
+
+      .info-section__additional-wrapper
+        .info-section__additional
+          +additional-card-widget("Halo: Combat Evolved", "/games/halo", "/images/halo.jpg")
+            | Halo: Combat Evolved introduced the super-soldier Master Chief and a colossal alien ring world, defining
+            | the console first-person shooter and launching one of gaming's biggest franchises…
+
+          +additional-card-widget("Grand Theft Auto IV", "/games/gta4", "/images/gta4.jpg")
+            | Grand Theft Auto IV marked a massive leap forward for Rockstar Games, bringing the sprawling, crime-ridden
+            | streets of Liberty City to life with unprecedented realism. The game follows Niko Bellic, an Eastern
+            |  European immigrant who arrives in America chasing…
+
+          +additional-card-widget("Red Dead Redemption 2", "/games/rdr2", "/images/rdr2.jpg")
+            | Red Dead Redemption 2 follows the outlaw Arthur Morgan and the Van der Linde gang during the final days of
+            | the American frontier in the 1890s, blending a sweeping open world with a tragic, character-driven
+            | story…
+
+          +additional-card-widget("Bioshock", "/games/bioshock", "/images/bioshock.jpg")
+            | Bioshock lures players into Rapture, a glittering underwater city of Art Deco grandeur that hides a dark,
+            | twisty tale of objectivism, genetic modification, and a very unhappy ending…

@@ -32,8 +32,13 @@ app.get("/css/*path.css", (req, res, next) => {
   next(); // Fall back to static files
 });
 
+app.use((req, res, next) => {
+  res.locals.currentPath = req.baseUrl + req.path;
+  next();
+});
+
 app.get("/{*path}", (req, res, next) => {
-  const relativePath = req.params.path?.join("/") ?? '';
+  const relativePath = req.params.path?.join("/") ?? "";
 
   if (
     fs.existsSync(

@@ -1,0 +1,9 @@
+mixin additional-card-widget(header, href, imgSrc)
+  .additional-card-widget(class!=attributes.class)
+    div
+      h2.additional-card-widget__header= header
+      div: block
+      .additional-card-widget__link-wrapper
+        a.primary-button.primary-button--hover(href=href) Read more »
+    .additional-card-widget__img-wrapper
+      img.additional-card-widget__img(alt=header src=imgSrc)
