@@ -1,0 +1,31 @@
+extends /layouts/default.pug
+
+include /widgets/article.pug
+
+block title
+  | Bioshock
+
+block navbar-extra
+  +navbar__link("/bioshock") Bioshock
+
+block body-main
+  -
+    const game = {
+      title: "Bioshock",
+      img: "/images/bioshock-wide.jpg",
+      intro: [
+        "Bioshock (2007) drops players into Rapture, a once-glorious underwater city of Art Deco grandeur that has collapsed into civil war, addiction to the wonder drug ADAM, and rampaging cyborgs. Newly arrived Jack must survive a plane crash on the ocean floor and fight his way through a city that is eating itself alive.",
+        "The game's genetic augmentations, such as Plasmids and Tonics, turn Rapture's citizens into walking weapons and force players to decide how far they are willing to go. Little Sisters, the little girls guarding the ADAM, become the moral heart of the story and a mechanic players will argue about for years.",
+        "Built by Irrational Games under Ken Levine, Bioshock is famous for its atmosphere, its twist on Ayn Rand's objectivism, and one of the most remembered lines in gaming: “Would you kindly?”",
+      ],
+      featuresTitle: "Key features",
+      features: [
+        "A decaying underwater city of Rapture with a distinct Art Deco atmosphere",
+        "Genetic augmentations (Plasmids and Tonics) shaping each player's build",
+        "The moral choice around Little Sisters and ADAM harvesting",
+        "A narrative inspired by Ayn Rand's objectivism with an iconic twist ending",
+      ],
+    }
+
+  main.main
+    +article-widget(game)
