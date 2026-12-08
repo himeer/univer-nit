@@ -1,11 +1,28 @@
 {
     "[html]": {
         "editor.defaultFormatter": "vscode.html-language-features",
+        "files.trimFinalNewlines": true,
         "files.insertFinalNewline": true,
     },
     "[css]": {
         "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "files.trimFinalNewlines": true,
         "files.insertFinalNewline": true,
+    },
+    "[scss]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "files.trimFinalNewlines": true,
+        "files.insertFinalNewline": true,
+    },
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "files.trimFinalNewlines": true,
+        "files.insertFinalNewline": true,
+    },
+    "[jade]": {
+        "files.trimFinalNewlines": true,
+        "files.insertFinalNewline": true,
+        "files.trimTrailingWhitespace": true,
     },
     "editor.tabSize": 2,
 }

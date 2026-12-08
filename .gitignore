@@ -1,2 +1,5 @@
 .vscode/*
 !.vscode/*.example
+
+node_modules/
+dist/
