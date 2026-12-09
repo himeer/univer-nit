@@ -1,0 +1,28 @@
+@use "sass:list";
+@use "sass:map";
+
+$spacer: 1rem;
+$spaces: (
+  0: 0,
+  1: $spacer * 0.25,
+  2: $spacer * 0.5,
+  3: $spacer,
+  4: $spacer * 1.5,
+  5: $spacer * 3,
+);
+
+$radiuses: ();
+@for $i from 0 through 5 {
+  $radiuses: map.set($radiuses, $i, $i * 4px);
+}
+
+@function space($steps...) {
+  $result: ();
+  @each $step in $steps {
+    @if not map.has-key($spaces, $step) {
+      @error "Space step `#{$step}` is not in the spacing table";
+    }
+    $result: list.append($result, map.get($spaces, $step));
+  }
+  @return $result;
+}

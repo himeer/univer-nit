@@ -1,56 +1,8 @@
 @use "sass:map";
-@use "sass:list";
 
-/* Globals */
-$breakpoints: (
-  sm: 640px,
-  md: 768px,
-  lg: 1024px,
-  xl: 1280px,
-);
-
-$spacer: 1rem;
-$spaces: (
-  0: 0,
-  1: $spacer * .25,
-  2: $spacer * .5,
-  3: $spacer,
-  4: $spacer * 1.5,
-  5: $spacer * 3,
-);
-
-$radiuses: ();
-@for $i from 0 through 5 {
-  $radiuses: map.set($radiuses, $i, $i * 4px);
-}
-
-$primary-color: #ecb863;
-$primary-color-hover: #edc990;
-$primary-color-light: #f0dbb9;
-$border-color: $primary-color;
-$link-color: #a17729;
-
-/* Helpers */
-@function space($steps...) {
-  $result: ();
-  @each $step in $steps {
-    @if not map.has-key($spaces, $step) {
-      @error "Space step `#{$step}` is not in the spacing table";
-    }
-    $result: list.append($result, map.get($spaces, $step));
-  }
-  @return $result;
-}
-
-@mixin respond-to($breakpoint) {
-  @if map.has-key($breakpoints, $breakpoint) {
-    @media (width >= map.get($breakpoints, $breakpoint)) {
-      @content;
-    }
-  } @else {
-    @error "Unknown breakpoint: #{$breakpoint}";
-  }
-}
+@use "partials/variables" as *;
+@use "partials/breakpoints" as *;
+@use "partials/utilities" as *;
 
 /* Placeholders */
 %card-heading {
@@ -457,7 +409,8 @@ $link-color: #a17729;
 }
 
 /* Form fields */
-.form-input, .form-select {
+.form-input,
+.form-select {
   background-color: transparent;
   border: 1px solid $border-color;
   border-radius: map.get($radiuses, 1);
