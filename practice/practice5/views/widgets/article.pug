@@ -1,13 +1,13 @@
 mixin article-widget(info)
   article.article
-    h1.article__title= info.title
-    p.article__img-wrapper.article__img-wrapper--hover-animate
+    h2.article__title= info.title
+    p.article__img-wrapper
       img.article__img(alt=info.title src=info.img)
 
     each paragraph in info.intro
       p.article__paragraph= paragraph
 
-    h2.article__features-title= info.featuresTitle
+    h3.article__features-title= info.featuresTitle
     ul.article__features
       each feature in info.features
         li.article__features-item= feature

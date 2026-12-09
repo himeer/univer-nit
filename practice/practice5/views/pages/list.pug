@@ -1,0 +1,88 @@
+extends /layouts/default.pug
+
+include /widgets/chart-settings.pug
+include /widgets/filter-settings.pug
+include /widgets/sort-settings.pug
+
+block title
+  | List of the best games
+
+block body-main
+  -
+    const tableRows = [
+      { title: "Grand Theft Auto V", genre: "Action-Adventure", developer: "Rockstar", releaseYear: 2013, metacriticScore: 97, unitsSold: 200.0 },
+      { title: "Half-Life 2", genre: "First-Person Shooter", developer: "Valve", releaseYear: 2004, metacriticScore: 96, unitsSold: 12.0 },
+      { title: "Cyberpunk 2077", genre: "Action RPG", developer: "CD Projekt Red", releaseYear: 2020, metacriticScore: 86, unitsSold: 25.0 },
+      { title: "The Witcher", genre: "Role-Playing", developer: "CD Projekt Red", releaseYear: 2007, metacriticScore: 92, unitsSold: 2.0 },
+      { title: "Bloodborne", genre: "Action RPG", developer: "FromSoftware", releaseYear: 2015, metacriticScore: 92, unitsSold: 3.5 },
+      { title: "Grand Theft Auto 2", genre: "Action-Adventure", developer: "DMA Design", releaseYear: 1998, metacriticScore: 85, unitsSold: 2.0 },
+      { title: "Red Dead Redemption", genre: "Action-Adventure", developer: "Rockstar", releaseYear: 2010, metacriticScore: 95, unitsSold: 15.0 },
+      { title: "God of War Ragnarok", genre: "Action-Adventure", developer: "Santa Monica Studio", releaseYear: 2022, metacriticScore: 94, unitsSold: 22.0 },
+      { title: "Metroid Prime", genre: "Action-Adventure", developer: "Retro Studios", releaseYear: 2004, metacriticScore: 89, unitsSold: 2.8 },
+      { title: "Horizon Zero Dawn", genre: "Action-Adventure", developer: "Guerrilla Games", releaseYear: 2017, metacriticScore: 89, unitsSold: 20.0 },
+      { title: "Fallout: New Vegas", genre: "Role-Playing", developer: "Obsidian", releaseYear: 2010, metacriticScore: 82, unitsSold: 5.0 },
+      { title: "Halo: Combat Evolved", genre: "First-Person Shooter", developer: "Bungie", releaseYear: 2001, metacriticScore: 97, unitsSold: 6.8 },
+      { title: "Super Mario 3D World", genre: "Platformer", developer: "Nintendo", releaseYear: 2013, metacriticScore: 93, unitsSold: 5.5 },
+      { title: "Final Fantasy VII Remake", genre: "Role-Playing", developer: "Square Enix", releaseYear: 2020, metacriticScore: 87, unitsSold: 5.0 },
+      { title: "BioShock", genre: "First-Person Shooter", developer: "Irrational Games", releaseYear: 2007, metacriticScore: 96, unitsSold: 5.0 },
+      { title: "BioShock Infinite", genre: "First-Person Shooter", developer: "Irrational Games", releaseYear: 2013, metacriticScore: 94, unitsSold: 6.0 },
+      { title: "Grand Theft Auto: San Andreas", genre: "Action-Adventure", developer: "Rockstar", releaseYear: 2004, metacriticScore: 95, unitsSold: 27.5 },
+      { title: "Destiny 2", genre: "First-Person Shooter", developer: "Bungie", releaseYear: 2017, metacriticScore: 85, unitsSold: 10.0 },
+      { title: "Demon's Souls", genre: "Action RPG", developer: "FromSoftware", releaseYear: 2009, metacriticScore: 89, unitsSold: 1.0 },
+      { title: "Super Mario Maker", genre: "Platformer", developer: "Nintendo", releaseYear: 2015, metacriticScore: 88, unitsSold: 4.0 },
+      { title: "Assassin's Creed", genre: "Action-Adventure", developer: "Ubisoft Montreal", releaseYear: 2007, metacriticScore: 88, unitsSold: 10.0 },
+      { title: "Metal Gear Solid", genre: "Action-Adventure", developer: "Konami", releaseYear: 1998, metacriticScore: 94, unitsSold: 6.0 },
+      { title: "Mass Effect 2", genre: "Role-Playing", developer: "BioWare", releaseYear: 2010, metacriticScore: 96, unitsSold: 4.5 },
+      { title: "Mario Strikers: Battle League", genre: "Sports", developer: "Nintendo", releaseYear: 2022, metacriticScore: 73, unitsSold: 2.0 },
+      { title: "The Witcher 3: Wild Hunt", genre: "Action RPG", developer: "CD Projekt Red", releaseYear: 2015, metacriticScore: 93, unitsSold: 50.0 },
+      { title: "Super Mario 64 DS", genre: "Platformer", developer: "Nintendo", releaseYear: 2004, metacriticScore: 91, unitsSold: 8.0 },
+      { title: "Dark Souls III", genre: "Action RPG", developer: "FromSoftware", releaseYear: 2016, metacriticScore: 89, unitsSold: 10.0 },
+      { title: "The Last of Us", genre: "Action-Adventure", developer: "Naughty Dog", releaseYear: 2013, metacriticScore: 95, unitsSold: 37.0 },
+      { title: "Super Mario Sunshine", genre: "Platformer", developer: "Nintendo", releaseYear: 2002, metacriticScore: 88, unitsSold: 5.5 },
+      { title: "PlayerUnknown's Battlegrounds", genre: "First-Person Shooter", developer: "PUBG Studios", releaseYear: 2017, metacriticScore: 86, unitsSold: 75.0 },
+      { title: "StarCraft II", genre: "Real-Time Strategy", developer: "Blizzard", releaseYear: 2010, metacriticScore: 93, unitsSold: 3.0 },
+      { title: "The Legend of Zelda: Ocarina of Time", genre: "Action-Adventure", developer: "Nintendo", releaseYear: 1998, metacriticScore: 99, unitsSold: 7.6 },
+      { title: "Elden Ring", genre: "Action RPG", developer: "FromSoftware", releaseYear: 2022, metacriticScore: 96, unitsSold: 25.0 },
+      { title: "Super Mario Galaxy", genre: "Platformer", developer: "Nintendo", releaseYear: 2007, metacriticScore: 97, unitsSold: 12.8 },
+      { title: "The Elder Scrolls V: Skyrim", genre: "Action RPG", developer: "Bethesda", releaseYear: 2011, metacriticScore: 94, unitsSold: 30.0 },
+      { title: "Halo Infinite", genre: "First-Person Shooter", developer: "343 Industries", releaseYear: 2021, metacriticScore: 87, unitsSold: 5.0 },
+      { title: "The Elder Scrolls IV: Oblivion", genre: "Role-Playing", developer: "Bethesda", releaseYear: 2004, metacriticScore: 92, unitsSold: 4.0 },
+      { title: "Fallout 4", genre: "Action RPG", developer: "Bethesda", releaseYear: 2015, metacriticScore: 84, unitsSold: 12.0 },
+      { title: "God of War III", genre: "Action-Adventure", developer: "Santa Monica Studio", releaseYear: 2010, metacriticScore: 92, unitsSold: 7.0 },
+      { title: "Overwatch", genre: "First-Person Shooter", developer: "Blizzard", releaseYear: 2016, metacriticScore: 91, unitsSold: 15.0 },
+      { title: "Dark Souls", genre: "Action RPG", developer: "FromSoftware", releaseYear: 2011, metacriticScore: 89, unitsSold: 2.5 },
+      { title: "Final Fantasy VIII", genre: "Role-Playing", developer: "Square", releaseYear: 1999, metacriticScore: 92, unitsSold: 8.5 },
+      { title: "The Legend of Zelda: Breath of the Wild", genre: "Action-Adventure", developer: "Nintendo", releaseYear: 2017, metacriticScore: 97, unitsSold: 31.0 },
+      { title: "World of Warcraft", genre: "Role-Playing", developer: "Blizzard", releaseYear: 2004, metacriticScore: 93, unitsSold: 12.0 },
+      { title: "Super Mario Galaxy 2", genre: "Platformer", developer: "Nintendo", releaseYear: 2010, metacriticScore: 97, unitsSold: 7.0 },
+      { title: "Ghost of Tsushima", genre: "Action-Adventure", developer: "Sucker Punch", releaseYear: 2020, metacriticScore: 83, unitsSold: 10.0 },
+      { title: "Grand Theft Auto III", genre: "Action-Adventure", developer: "DMA Design", releaseYear: 2001, metacriticScore: 97, unitsSold: 14.0 },
+      { title: "Grand Theft Auto IV", genre: "Action-Adventure", developer: "Rockstar", releaseYear: 2008, metacriticScore: 98, unitsSold: 25.0 },
+      { title: "Fallout 3", genre: "Role-Playing", developer: "Bethesda", releaseYear: 2008, metacriticScore: 90, unitsSold: 4.5 },
+      { title: "Super Mario Odyssey", genre: "Platformer", developer: "Nintendo", releaseYear: 2017, metacriticScore: 97, unitsSold: 26.0 },
+    ]
+
+  main.main
+    +chart-settings-widget
+    +filter-settings-widget
+    +sort-settings-widget
+
+    .games-table-wrapper
+      table.games-table
+        thead.games-table__head
+          tr
+            th.games-table__header Game Title
+            th.games-table__header Genre
+            th.games-table__header Developer
+            th.games-table__header Release Year
+            th.games-table__header Metacritic Score
+            th.games-table__header Units Sold (Millions)
+        tbody.games-table__body
+          each row in tableRows
+            tr.games-table__row
+              td.games-table__cell #{row.title}
+              td.games-table__cell #{row.genre}
+              td.games-table__cell #{row.developer}
+              td.games-table__cell #{row.releaseYear}
+              td.games-table__cell #{row.metacriticScore}
+              td.games-table__cell #{row.unitsSold.toFixed(1)}

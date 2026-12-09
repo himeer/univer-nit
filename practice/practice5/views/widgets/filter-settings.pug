@@ -1,0 +1,31 @@
+mixin filter-settings-widget
+  details.list-settings(open)
+    summary.list-settings__summary Filtering
+    form
+      .list-settings__field.list-settings-field
+        label(for="filterTitle") Game Title:
+        input.form-input#filterTitle(name="filterTitle" type="text")
+      .list-settings__field.list-settings-field
+        label(for="filterGenre") Genre:
+        input.form-input#filterGenre(name="filterGenre" type="text")
+      .list-settings__field.list-settings-field
+        label(for="filterDeveloper") Developer:
+        input.form-input#filterDeveloper(name="filterDeveloper" type="text")
+      .list-settings__field.list-settings-field
+        label(for="filterYearMin") Release Year: from
+        input.form-input#filterYearMin(name="filterYearMin" max="2100" min="1900" type="number")
+        label(for="filterYearMax") to
+        input.form-input#filterYearMax(name="filterYearMax" max="2100" min="1900" type="number")
+      .list-settings__field.list-settings-field
+        label(for="filterMetacriticMin") Metacritic Score: from
+        input.form-input#filterMetacriticMin(name="filterMetacriticMin" max="100" min="1" type="number")
+        label(for="filterMetacriticMax") to
+        input.form-input#filterMetacriticMax(name="filterMetacriticMax" max="100" min="1" type="number")
+      .list-settings__field.list-settings-field
+        label(for="filterSoldMin") Units Sold (Millions): from
+        input.form-input#filterSoldMin(name="filterSoldMin" min="0" type="number")
+        label(for="filterSoldMax") to
+        input.form-input#filterSoldMax(name="filterSoldMax" min="0" type="number")
+
+      .list-settings__confirm-wrapper
+        button.primary-button#searchButton(type="button") Search

@@ -1,0 +1,33 @@
+mixin chart-settings-widget
+  details.list-settings(open)
+    summary.list-settings__summary Chart
+    form
+      h2.list-settings__header Value on the X-axis
+      .list-settings__field.list-settings-fields
+        .list-settings__field.list-settings-field
+          input.form-input#chartXGenre(value="genre" name="chartX" type="radio")
+          label(for="chartXGenre") Genre
+        .list-settings__field.list-settings-field
+          input.form-input#chartXDeveloper(value="developer" name="chartX" type="radio")
+          label(for="chartXDeveloper") Developer
+        .list-settings__field.list-settings-field
+          input.form-input#chartXYear(value="year" name="chartX" type="radio")
+          label(for="chartXYear") Year
+
+      h2.list-settings__header Value on the Y-axis
+      .list-settings__field.list-settings-fields
+        .list-settings__field.list-settings-field
+          input.form-input#chartYMetacriticAvg(value="metacriticAvg" name="chartY" type="checkbox")
+          label(for="chartYMetacriticAvg") Average Metacritic Score
+        .list-settings__field.list-settings-field
+          input.form-input#chartYMetacriticMin(value="metacriticMin" name="chartY" type="checkbox")
+          label(for="chartYMetacriticMin") Minimum Metacritic Score
+        .list-settings__field.list-settings-field
+          input.form-input#chartYMetacriticMax(value="metacriticMax" name="chartY" type="checkbox")
+          label(for="chartYMetacriticMax") Maximum Metacritic Score
+        .list-settings__field.list-settings-field
+          input.form-input#chartYUnitsSold(value="unitsSold" name="chartY" type="checkbox")
+          label(for="chartYUnitsSold") Summary Units Sold
+
+      .list-settings__confirm-wrapper
+        button.primary-button#plotButton(type="button") Plot

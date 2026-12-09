@@ -1,0 +1,45 @@
+mixin sort-settings-widget
+  details.list-settings(open)
+    summary.list-settings__summary Sorting
+    form
+      .list-settings__field.list-settings-field
+        label(for="sort1By") First level:
+        select.form-select#sort1By(name="sort1By")
+          option(value="no") No
+          option(value="title") Game Title
+          option(value="genre") Genre
+          option(value="developer") Developer
+          option(value="year") Release Year
+          option(value="score") Metacritic Score
+          option(value="sold") Units Sold
+        label(for="sort1Enabled") by descending?
+        input.form-input#sort1Enabled(value="desc" name="sort1Enabled" type="checkbox")
+
+      .list-settings__field.list-settings-field
+        label(for="sort2By") Second level:
+        select.form-select#sort2By(name="sort2By")
+          option(value="no") No
+          option(value="title") Game Title
+          option(value="genre") Genre
+          option(value="developer") Developer
+          option(value="year") Release Year
+          option(value="score") Metacritic Score
+          option(value="sold") Units Sold
+        label(for="sort2Enabled") by descending?
+        input.form-input#sort2Enabled(value="desc" name="sort2Enabled" type="checkbox")
+
+      .list-settings__field.list-settings-field
+        label(for="sort3By") Third level:
+        select.form-select#sort3By(name="sort3By")
+          option(value="no") No
+          option(value="title") Game Title
+          option(value="genre") Genre
+          option(value="developer") Developer
+          option(value="year") Release Year
+          option(value="score") Metacritic Score
+          option(value="sold") Units Sold
+        label(for="sort3Enabled") by descending?
+        input.form-input#sort3Enabled(value="desc" name="sort3Enabled" type="checkbox")
+
+      .list-settings__confirm-wrapper
+        button.primary-button#sortButton(type="button") Sort
