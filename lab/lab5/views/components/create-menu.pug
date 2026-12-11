@@ -1,0 +1,9 @@
+mixin createMenu(menu, active)
+  each value, key in menu
+    a(class={ active: active == key } href=value)= key
+
+mixin createMenuBuild(menu, active)
+  each value, key in menu
+    a(href= value)= key
+    if key == 'Главная'
+      a.active(href="/building")= active

@@ -1,0 +1,18 @@
+extends /layouts/default.pug
+
+include /components/create-menu.pug
+include /components/section.pug
+
+block nav
+  nav
+    +createMenu(dictMenu, 'Главная')
+
+block content
+  div.images
+    each pict in listImages
+      a(href= "building")
+        img(src="/images/" + pict)
+
+  article
+    each item in listSections
+      +section(item)

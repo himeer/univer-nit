@@ -1,0 +1,17 @@
+extends /layouts/default.pug
+
+include /components/create-menu.pug
+
+block append variables
+  - title = structures[0].menuItem
+
+block nav
+  nav
+    +createMenuBuild(dictMenu, structures[0].menuItem)
+
+block content
+  img.big(src="/images/" + structures[0].pict)
+
+  section.building-section
+    p= structures[0].firstP
+    p= structures[0].secondP
